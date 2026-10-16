@@ -22,12 +22,17 @@ public class QuickSortRecursiveHoare<T extends Comparable<T>> implements Sorting
     }
 
     private void quickSort(T[] data, int left, int right) {
-        if (left < right) {
+        while (left < right) {
 
             int pivotId = partition(data, left, right);
 
-            quickSort(data, left, pivotId);
-            quickSort(data, pivotId + 1, right);
+            if (pivotId - left < right - pivotId) {
+                quickSort(data, left, pivotId);
+                left = pivotId + 1;
+            } else {
+                quickSort(data, pivotId + 1, right);
+                right = pivotId;
+            }
         }
     }
 

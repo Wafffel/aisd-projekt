@@ -9,8 +9,7 @@ public class Generators {
 
         Double[] nums = new Double[size];
 
-        long eliteSeed = 31337;
-        Random rand = new Random(eliteSeed);
+        Random rand = new Random();
 
         for (int i = 0; i < size; i++) {
             nums[i] = rand.nextDouble();

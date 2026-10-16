@@ -22,12 +22,17 @@ public class QuickSortRecursiveLomuto<T extends Comparable<T>> implements Sortin
     }
 
     private void quickSort(T[] data, int left, int right) {
-        if (left < right) {
+        while (left < right) {
 
             int pivotId = partition(data, left, right);
 
-            quickSort(data, left, pivotId - 1);
-            quickSort(data, pivotId + 1, right);
+            if (pivotId - left < right - pivotId) {
+                quickSort(data, left, pivotId - 1);
+                left = pivotId + 1;
+            } else {
+                quickSort(data, pivotId + 1, right);
+                right = pivotId - 1;
+            }
         }
     }
 
