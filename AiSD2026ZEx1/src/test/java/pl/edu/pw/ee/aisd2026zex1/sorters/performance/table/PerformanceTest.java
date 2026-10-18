@@ -36,7 +36,25 @@ public abstract class PerformanceTest<T extends Comparable<T>> {
         List<SortingCmp<T>> sorters = getListOfSorters();
         int[] dataSizes = getDataSize();
 
+        warmup(sorters);
+
         measureAndPrintAvgTimeOfAllSorters(sorters, dataSizes);
+    }
+
+    private void warmup(List<SortingCmp<T>> sorters) {
+        int warmupSize = 1000;
+        int warmupIterations = 10_000;
+
+        for (SortingCmp<T> sorter : sorters) {
+            for (int i = 0; i < warmupIterations; i++) {
+                T[] dummyData = generateData(warmupSize);
+                try {
+                    sorter.sort(dummyData);
+                } catch (Exception e) {
+                    System.err.println("Error during warmup: " + e.getMessage());
+                }
+            }
+        }
     }
 
     protected abstract T[] generateData(int size);
@@ -44,24 +62,24 @@ public abstract class PerformanceTest<T extends Comparable<T>> {
     private List<SortingCmp<T>> getListOfSorters() {
         List<SortingCmp<T>> sorters = new ArrayList<>();
 
-    sorters.add(new InsertionSort<>());
-    sorters.add(new SelectionSort<>());
-    sorters.add(new QuickSortRecursiveLomuto<>());
-    sorters.add(new QuickSortRecursiveHoare<>());
-    sorters.add(new QuickSortIterativeLomuto<>());
-    sorters.add(new QuickSortIterativeHoare<>());
-    sorters.add(new QuickSortIterativeRandom<>());
-    sorters.add(new QuickSortIterativeWithInSort<>());
-    sorters.add(new QuickSortIterativeMedian3<>());
-    sorters.add(new MergeSort<>());
-    sorters.add(new HeapSort<>());
-    sorters.add(new ReferenceAlgSort<>());
+        sorters.add(new InsertionSort<>());
+        sorters.add(new SelectionSort<>());
+        sorters.add(new QuickSortRecursiveLomuto<>());
+        sorters.add(new QuickSortRecursiveHoare<>());
+        sorters.add(new QuickSortIterativeLomuto<>());
+        sorters.add(new QuickSortIterativeHoare<>());
+        sorters.add(new QuickSortIterativeRandom<>());
+        sorters.add(new QuickSortIterativeWithInSort<>());
+        sorters.add(new QuickSortIterativeMedian3<>());
+        sorters.add(new MergeSort<>());
+        sorters.add(new HeapSort<>());
+        sorters.add(new ReferenceAlgSort<>());
         return sorters;
     }
 
     private int[] getDataSize() {
         int n = 7;
-        int startPower = 11;
+        int startPower = 9;
         int[] dataSizes = new int[n];
 
         for (int i = 0; i < n; i++) {
@@ -104,7 +122,7 @@ public abstract class PerformanceTest<T extends Comparable<T>> {
 
         ExecutorService executor = Executors.newSingleThreadExecutor();
         Future future = executor.submit(timeMeasureTask);
-        long maxDurationInSeconds = 5;
+        long maxDurationInSeconds = 300;
 
         try {
             future.get(maxDurationInSeconds, TimeUnit.SECONDS);

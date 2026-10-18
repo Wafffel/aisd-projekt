@@ -8,6 +8,19 @@ import pl.edu.pw.ee.aisd2026zex1.sorters.insort.InsertionSort;
 
 public class QuickSortIterativeWithInSort<T extends Comparable<T>> implements SortingCmp<T> {
     private final InsertionSort<T> insertionSort = new InsertionSort<>();
+    private final int insertionSortThreshold;
+
+    public QuickSortIterativeWithInSort() {
+        this(20);
+    }
+
+    public QuickSortIterativeWithInSort(int insertionSortThreshold) {
+        if (insertionSortThreshold < 2) {
+            throw new IllegalArgumentException("Insertion sort threshold must be at least 2");
+        }
+
+        this.insertionSortThreshold = insertionSortThreshold;
+    }
 
     @Override
     public void sort(T[] data) {
@@ -38,7 +51,7 @@ public class QuickSortIterativeWithInSort<T extends Comparable<T>> implements So
                 left = starts.remove(n);
                 right = ends.remove(n);
 
-                if (right - left + 1 < 20) {
+                if (right - left + 1 < insertionSortThreshold) {
                     insertionSort.sort(data, left, right);
                     continue;
                 }
