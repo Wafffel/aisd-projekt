@@ -7,4 +7,6 @@ public interface HashTable<T extends Comparable<T>> {
     T get(T value);
 
     void delete(T value);
+
+    double countLoadFactor();
 }

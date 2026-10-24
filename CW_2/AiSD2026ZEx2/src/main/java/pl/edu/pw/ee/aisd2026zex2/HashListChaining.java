@@ -98,7 +98,7 @@ public abstract class HashListChaining<T extends Comparable<T>> implements HashT
     }
 
     public double countLoadFactor() {
-        return nElem / size;
+        return nElem / (double) size;
     }
 
     abstract int countHashId(T value);

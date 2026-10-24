@@ -1,6 +1,7 @@
 package pl.edu.pw.ee.aisd2026zex2.performance;
 
 import static java.lang.String.format;
+import java.util.Arrays;
 import java.util.List;
 import static java.util.logging.Level.INFO;
 import java.util.logging.Logger;
@@ -20,7 +21,8 @@ abstract class PerformanceTest {
 
     private static final Class DEFAULT_CLASS = HashListChainingModularHashing.class;
 
-    static final int N_VARIANTS = 10;
+    // static final int N_VARIANTS = 10;
+    static final int N_VARIANTS = 7;
     static final int INIT_SIZE = 4096;
 
     private final Class hashListClazz;
@@ -50,7 +52,12 @@ abstract class PerformanceTest {
             hash = prepareHashWithSizeAndFillIt(hashSizes[i], words);
             averageTime = measureAverageTimeOfGettingWords(words, hash);
 
-            System.out.println(format("\t size = %7d | avg_time = %9d", hashSizes[i], averageTime));
+            System.out.println(format(
+                    "\t size = %7d | avg_time = %9d ns | alpha = %.8f",
+                    hashSizes[i],
+                    averageTime,
+                    hash.countLoadFactor()
+            ));
         }
 
         assert true;
@@ -88,6 +95,8 @@ abstract class PerformanceTest {
     }
 
     private long countAverageFromCenter10Values(long[] results) {
+        Arrays.sort(results);
+
         int startId = (N_OF_REPETITIONS - NUM_OF_AVG_VALUES) / 2;
         int endId = startId + NUM_OF_AVG_VALUES;
 

@@ -16,6 +16,18 @@ public class HashSizeGenerator {
     }
 
     public static int[] generateHashSizePrimeNums(int nVariants) {
+        // int[] hashSizes = {
+        //     5101,
+        //     8297,
+        //     16493,
+        //     32909,
+        //     65651,
+        //     131111,
+        //     263023,
+        //     524309,
+        //     1048583,
+        //     2097169
+        // };
         int[] hashSizes = {
             5101,
             8297,
@@ -24,9 +36,6 @@ public class HashSizeGenerator {
             65651,
             131111,
             263023,
-            524309,
-            1048583,
-            2097169
         };
 
         assert hashSizes.length == nVariants;

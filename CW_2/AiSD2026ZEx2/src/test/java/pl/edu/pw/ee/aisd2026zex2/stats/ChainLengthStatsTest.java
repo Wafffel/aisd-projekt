@@ -40,6 +40,8 @@ public abstract class ChainLengthStatsTest {
     private void performTestOnSize(int hashSize) {
         HashTable<String> hash = prepareFilledHash(hashSize);
 
+        System.out.println(String.format("HashSize: %d", hashSize));
+
         countAndPrintLengthOfChains(hash);
     }
 
