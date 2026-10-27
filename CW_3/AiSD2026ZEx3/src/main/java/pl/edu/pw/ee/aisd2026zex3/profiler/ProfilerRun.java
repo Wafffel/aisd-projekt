@@ -7,7 +7,7 @@ import pl.edu.pw.ee.aisd2026zex3.services.HashTable;
 public class ProfilerRun {
 
     public static void main(String[] args) {
-        int size = 5101; // {5101, 8297, 16_493, 32_909, 65_651, 131_111, 263_023, 524_309};
+        int size = 524_309; // {5101, 8297, 16_493, 32_909, 65_651, 131_111, 263_023, 524_309};
 
         String[] words = prepareWordsFromFile(); // prepareRandomWords();
 
