@@ -1,11 +1,11 @@
 package pl.edu.pw.ee.aisd2026zex3;
 
-import pl.edu.pw.ee.aisd2026zex3.exceptions.NotImplementedException;
 import pl.edu.pw.ee.aisd2026zex3.services.HashTable;
 
 public abstract class HashOpenAddressing<T extends Comparable<T>> implements HashTable<T> {
 
     private final T nil = null;
+    private final T deleted = (T) new DeletedMarker();
     private int size;
     private int nElems;
     private T[] hashElems;
@@ -32,7 +32,7 @@ public abstract class HashOpenAddressing<T extends Comparable<T>> implements Has
         int i = 0;
         int hashId = hashFunc(key, i);
 
-        while (hashElems[hashId] != nil) {
+        while (hashElems[hashId] != nil && hashElems[hashId] != deleted) {
             if (i + 1 == size) {
                 doubleResize();
                 i = -1;
@@ -47,12 +47,44 @@ public abstract class HashOpenAddressing<T extends Comparable<T>> implements Has
 
     @Override
     public T get(T elem) {
-        throw new NotImplementedException("TODO: get(...)");
+        validateInputElem(elem);
+
+        int key = elem.hashCode();
+        for (int i = 0; i < size; i++) {
+            int hashId = hashFunc(key, i);
+            T currentElem = hashElems[hashId];
+
+            if (currentElem == nil) {
+                return null;
+            }
+
+            if (currentElem != deleted && currentElem.compareTo(elem) == 0) {
+                return currentElem;
+            }
+        }
+
+        return null;
     }
 
     @Override
     public void delete(T elem) {
-        throw new NotImplementedException("TODO: delete(...)");
+        validateInputElem(elem);
+
+        int key = elem.hashCode();
+        for (int i = 0; i < size; i++) {
+            int hashId = hashFunc(key, i);
+            T currentElem = hashElems[hashId];
+
+            if (currentElem == nil) {
+                return;
+            }
+
+            if (currentElem != deleted && currentElem.compareTo(elem) == 0) {
+                hashElems[hashId] = deleted;
+                nElems--;
+                return;
+            }
+        }
     }
 
     private void validateHashInitSize(int initialSize) {
@@ -100,10 +132,17 @@ public abstract class HashOpenAddressing<T extends Comparable<T>> implements Has
         for (int i = 0; i < oldElems.length; i++) {
             currentElem = oldElems[i];
 
-            if (currentElem != nil) {
+            if (currentElem != nil && currentElem != deleted) {
                 put(currentElem);
                 oldElems[i] = nil;
             }
+        }
+    }
+
+    private static final class DeletedMarker implements Comparable<DeletedMarker> {
+        @Override
+        public int compareTo(DeletedMarker other) {
+            return 0;
         }
     }
 }

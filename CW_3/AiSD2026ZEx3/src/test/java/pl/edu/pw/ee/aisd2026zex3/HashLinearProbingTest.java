@@ -10,15 +10,12 @@ public class HashLinearProbingTest {
 
     @Test
     public void should_ThrowException_WhenInitialSizeIsLowerThanOne() {
-        // given
         int initialSize = 0;
 
-        // when
         Throwable exceptionCaught = catchThrowable(() -> {
             new HashLinearProbing<>(initialSize);
         });
 
-        // then
         String message = "Initial size of hash table cannot be lower than 1!";
 
         assertThat(exceptionCaught)
@@ -28,18 +25,50 @@ public class HashLinearProbingTest {
 
     @Test
     public void should_CorrectlyAddNewElems_WhenNotExistInHashTable() {
-        // given
         HashTable<String> unusedNames = new HashLinearProbing<>();
         String newElem = "P. Czarnek";
 
-        // when
         int nOfElemsBeforePut = getNumOfElems(unusedNames);
         unusedNames.put(newElem);
         int nOfElemsAfterPut = getNumOfElems(unusedNames);
 
-        // then
         assertThat(nOfElemsBeforePut).isEqualTo(0);
         assertThat(nOfElemsAfterPut).isEqualTo(1);
+    }
+
+    @Test
+    public void should_GetExistingElem_WhenPresentInHashTable() {
+        HashTable<String> names = new HashLinearProbing<>();
+        String value = "Ola";
+        names.put(value);
+
+        String found = names.get(value);
+
+        assertThat(found).isEqualTo(value);
+    }
+
+    @Test
+    public void should_ReturnNull_WhenElemDoesNotExistInHashTable() {
+        HashTable<String> names = new HashLinearProbing<>();
+
+        String found = names.get("Niko");
+
+        assertThat(found).isNull();
+    }
+
+    @Test
+    public void should_DeleteElem_AndLeaveRestOfHashTableIntact() {
+        HashTable<String> names = new HashLinearProbing<>();
+        String first = "Ala";
+        String second = "Ola";
+        names.put(first);
+        names.put(second);
+
+        names.delete(first);
+
+        assertThat(names.get(first)).isNull();
+        assertThat(names.get(second)).isEqualTo(second);
+        assertThat(getNumOfElems(names)).isEqualTo(1);
     }
 
 }

@@ -1,5 +1,6 @@
 package pl.edu.pw.ee.aisd2026zex3.profiler;
 
+import pl.edu.pw.ee.aisd2026zex3.HashDoubleHashing;
 import pl.edu.pw.ee.aisd2026zex3.HashLinearProbing;
 import static pl.edu.pw.ee.aisd2026zex3.dataUtils.WordsGenerator.prepareWordsFromFile;
 import pl.edu.pw.ee.aisd2026zex3.services.HashTable;
@@ -11,7 +12,7 @@ public class ProfilerRun {
 
         String[] words = prepareWordsFromFile(); // prepareRandomWords();
 
-        HashTable<String> hash = new HashLinearProbing<>(size); // new HashDoubleHashing<>(size);
+        HashTable<String> hash = new HashDoubleHashing<>(size); //  new HashLinearProbing<>(size);
 
         putWordsIntoHash(hash, words);
     }
