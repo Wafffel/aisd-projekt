@@ -2,6 +2,7 @@ package pl.edu.pw.ee.aisd2026zex4;
 
 import static pl.edu.pw.ee.aisd2026zex4.Color.BLACK;
 import static pl.edu.pw.ee.aisd2026zex4.Color.RED;
+
 import pl.edu.pw.ee.aisd2026zex4.exception.NotYetImplementedException;
 
 public class RedBlackTree<K extends Comparable<K>, V> {
@@ -147,7 +148,13 @@ public class RedBlackTree<K extends Comparable<K>, V> {
     }
 
     private Node<K, V> rotateRight(Node<K, V> node) {
-        throw new NotYetImplementedException("This method has not yet been implemented. This is a task for you.");
+        Node<K, V> head = node.getLeft();
+        node.setLeft(head.getRight());
+        head.setRight(node);
+        head.setColor(node.getColor());
+        node.setColor(RED);
+
+        return head;
     }
 
     private void changeColorsIfNeeded(Node<K, V> node) {
