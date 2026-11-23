@@ -10,8 +10,23 @@ public class MatrixChainOrderExtendedResult extends MatrixChainOrderResult {
     }
 
     public String reconstructOptimalSolutions() {
-//        TODO
-        return null;
+        if (solutions.length == 0) {
+            return "";
+        }
+
+        return reconstruct(1, solutions[0].length - 1);
+    }
+
+    private String reconstruct(int startIndex, int endIndex) {
+        if (startIndex == endIndex) {
+            return "A" + startIndex;
+        }
+
+        int pivotIndex = solutions[startIndex][endIndex];
+        String leftOrder = reconstruct(startIndex, pivotIndex);
+        String rightOrder = reconstruct(pivotIndex + 1, endIndex);
+
+        return "(" + leftOrder + rightOrder + ")";
     }
 
 }
