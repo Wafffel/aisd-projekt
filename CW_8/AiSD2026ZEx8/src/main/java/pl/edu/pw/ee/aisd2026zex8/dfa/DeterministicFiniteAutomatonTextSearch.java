@@ -6,6 +6,8 @@ import java.io.FileReader;
 import java.io.IOException;
 import static java.lang.Integer.min;
 import static java.lang.String.format;
+
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -46,6 +48,10 @@ public class DeterministicFiniteAutomatonTextSearch {
                     && sign == otherKey.sign;
         }
 
+        @Override
+        public int hashCode() {
+            return Character.hashCode(sign) + 32 * state;
+        }
     }
 
     private final String pattern;
@@ -96,7 +102,37 @@ public class DeterministicFiniteAutomatonTextSearch {
     }
 
     public int[] findAll() {
-        throw new RuntimeException("Not implemented yet! TODO!");
+        int acceptedState = pattern.length();
+        List<Integer> results = new ArrayList<Integer>();
+        int resultCounter = 0;
+
+        Integer state = 0;
+        int sign;
+        int i = 0;
+
+        try (FileReader fReader = new FileReader(pathToFile); BufferedReader reader = new BufferedReader(fReader)) {
+
+            while ((sign = reader.read()) != - 1) {
+
+                state = transMap.get(new Key(state, (char) sign));
+                if (state == null) {
+                    state = 0;
+                }
+
+                if (state == acceptedState) {
+                    results.add(i - acceptedState + 1);
+                }
+
+                i++;
+            }
+
+        } catch (FileNotFoundException e) {
+            LOG.log(SEVERE, format("Not found file in path [pathToFile: %s].", pathToFile), e);
+
+        } catch (IOException e) {
+            LOG.log(SEVERE, format("Something goes wrong during reading file [pathToFile: %s]", pathToFile), e);
+        }
+        return results.stream().mapToInt(Integer::intValue).toArray();
     }
 
     private void validateInput(String txt) {
