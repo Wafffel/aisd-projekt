@@ -7,8 +7,8 @@ import java.io.IOException;
 import static java.lang.Integer.min;
 import static java.lang.String.format;
 
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
@@ -102,9 +102,12 @@ public class DeterministicFiniteAutomatonTextSearch {
     }
 
     public int[] findAll() {
+        if (pattern.isEmpty()) {
+            return new int[0];
+        }
+
         int acceptedState = pattern.length();
-        List<Integer> results = new ArrayList<Integer>();
-        int resultCounter = 0;
+        List<Integer> results = new LinkedList<>();
 
         Integer state = 0;
         int sign;

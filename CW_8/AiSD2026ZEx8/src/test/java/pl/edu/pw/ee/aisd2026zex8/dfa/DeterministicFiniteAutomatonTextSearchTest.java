@@ -24,14 +24,28 @@ public class DeterministicFiniteAutomatonTextSearchTest {
     public void should_CorrectlyReturnAll_whenGivenSimpleData() {
         // given
         String pathToFile = "src/test/resources/data/pattern_small_eof.txt";
-        String pattern = "b";
+        String pattern = "d";
 
         // when
         DeterministicFiniteAutomatonTextSearch dfa = new DeterministicFiniteAutomatonTextSearch(pattern, pathToFile);
         int[] result = dfa.findAll();
 
         // then
-        int[] expected = {7};
+        int[] expected = {0, 1, 2, 3, 4, 5, 6};
         assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    public void should_ReturnEmptyResult_whenPatternIsEmpty() {
+        // given
+        String pathToFile = "src/test/resources/data/pattern_small_eof.txt";
+        String pattern = "";
+
+        // when
+        DeterministicFiniteAutomatonTextSearch dfa = new DeterministicFiniteAutomatonTextSearch(pattern, pathToFile);
+        int[] result = dfa.findAll();
+
+        // then
+        assertThat(result).isEmpty();
     }
 }
