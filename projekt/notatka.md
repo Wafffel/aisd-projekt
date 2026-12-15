@@ -1,0 +1,16 @@
+### Wczytywanie danych
+W pierwszej kolejności program sprawdzi czy ma już zapisane, w postaci z zrzutu z pamięci, obrobione dane, jeżeli nie ma takiego pliku program przejdzie wczytywania do danych z plików csv.
+
+Najpierw sprawdzane jest czy pliki z drogami i adresami istnieją, jeśli nie program kończy działanie i zwraca błąd. Po upewnieniu się, że pliki istnieją wczytywane są drogi. Poszczególne rekordy są dodawane przez parser do tablic z danymi, różne atrybuty z tego samego rekordu są wstawiane do różnych tablic ale pod tym samym indeksem. Wartość parametrów, które wielokrotnie się powtarzają (np. nazwa ulicy), w tablicach z rekordami są przechowywane jako indeks do słownika będącego tablicą ciągów znaków. Poza zapisaniem bezpośrednich wartości drogi są zapisywane też w formie struktury grafu, jako list sąsiedztwa zapisana na 3 tablicach, gdzie pierwsze dwie oznaczają krawędzie (jedna z tablic zawiera końce krawędzi, a druga przechowuje początki jako indeksy, wskazujace na indeks końca bloku danych, gdzie owy początek jest pierwszą wartością krawędzi, z pierwszej tablicy), a trzecia wagi (odległości). Przy zapisywaniu struktury grafu ronda są zapisywane jako krawędzie skierowane w kierunku ruchu, a pozostałe drogi jako krawędzie nie skierowane. Następnie w podobny sposób, rozdzielając rekord na kilka tablic pod jednym indeksem, zapisywane są adresy. Tworzona jest też tablica kosztów z drogami i odpowiadającymi im cenami. Po przetworzeniu danych z csv uzyskane tablice są zapisywane w formie zrzutu pamięci, aby następne uruchomienia nastąpiły szybciej.
+### Wyznaczanie najkrótszej drogi
+Wyznaczanie najkrótszej drogi odbywa się na bazie algorytmu A*. Pobierani są wszyscy sąsiedzi z aktualngo wierzchołka i dodawani do kolejki priorytetowej opartej na kopcy minimalnym, gdzie priorytet jest liczony jako suma przebytej odległości i odległości od celu. Następnie z kolejki pobierany jest kolejny wierzchołek i tak w kółko aż do dojścia do celu. Po uzykaniu najkrótszej drogi sprawdzane jest czy przejeżdża przez płatne drogi i liczony jest koszt.
+### Zapisywanie i wczytywanie tras
+Program jest w stanie zapisać wygenerowane trasy po naciśnięciu odpowiedniego przycisku. Trasa jest wtedy kompresowana przy użyciu algorytmu Hoffmana i zapisywana do pliku, posiadając plik uzyskany w ten sposób można go potem wczytać, program dekompresuje go i wyświetla trase.
+## Warstwa GUI
+Interfejst jest realizowany przy użyciu biblioteki Swing i jest podzielony na 2 główne elementy: panel z kontrolkami po lewej i interaktyna mape po prawej.
+Lewy panel zawiera:
+- dwa pola tekstowe na wpisanie miejsca startowego i końcowego, oba z tych pól pokazują podpowiedź z pierwszym znalezionym adresem, który pokrywa się z tym co jest aktualnie wpisane
+- pola wynikowe pokazujace długość i koszt aktualnej trasy (lub puste jeśli aktualnie nie wyznaczono żadnej)
+- zapisz i wczytaj odnoszące się do trasy pokazanej na mapie
+
+Mapa, będąca prawą sekcją, wyśwetla drogi w postaci linii oraz adresy w postacie mały prostokątów. Mapa umożliwia przesuwanie się przy użyciu myszki oraz zmiana skali przy pomocy scroll-a. Obiekty wizualne są rysowane przy pomocy Graphics2D. Przy oddalaniu mapy wyświetlane jest mniej obiektów w celu zachowania czytelności. Po najechaniu kursorem program podświetla najbliższy adres i wypisuje jego dane.
